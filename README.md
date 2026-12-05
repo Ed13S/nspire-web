@@ -1,23 +1,12 @@
 # Nspire Web CAS
 
-Browser-based TI-Nspire-style notebook: Notes editor with inline math boxes,
-a symbolic CAS console, and .tns import/export. Runs entirely client-side —
-no backend, deployable as a static site on GitHub Pages.
+A TI-Nspire-style notebook that runs in your browser: a notes editor with inline math boxes, a symbolic CAS console, and `.tns` import and export.
 
-## Run locally
+**Use it online:** <https://ed13s.github.io/nspire-web/>
 
-    npm install
-    npm run dev
+Everything runs in your browser. There is no account and nothing to install. For a fuller calculator, see [CAS-OS](https://ed13s.github.io/cas-os/).
 
-## Deploy to GitHub Pages
-
-1. Push this repo to GitHub as `nspire-web` (or update `base` in vite.config.ts
-   to match your repo name — it must be `/your-repo-name/`).
-2. In the repo Settings → Pages, set Source to "GitHub Actions".
-3. Push to `main`. The included workflow (.github/workflows/deploy.yml)
-   builds and deploys automatically.
-
-## What's real vs. what's a known gap
+## What's real and what's a known gap
 
 This was built from a spec that called for Giac (C++ CAS, used by GeoGebra)
 and Luna (TI's binary/DES compiler) compiled to WebAssembly. Neither is
@@ -46,13 +35,6 @@ If real hardware compatibility turns out to matter, the next step would be
 porting Luna (a C project) to WASM via emscripten — a separate, larger effort
 than what's in this build.
 
-## Structure
+## Licence
 
-    src/
-      tns/            .tns binary patching, XML (un)packing
-      engine/         CAS worker (Algebrite) + syntax translation
-      store/          Zustand global document/symbol-table store
-      components/
-        workspace/    Dockview panel layout
-        widgets/      Notes editor, CAS console
-        math/         MathLive-backed math input field
+All rights reserved. You may use this through the link above, or open an unmodified copy on your own device for personal use. You may not copy, modify, host or redistribute it. Suggestions are welcome: [open an issue](https://github.com/Ed13S/nspire-web/issues). Full terms in [LICENSE](LICENSE).
